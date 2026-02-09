@@ -1,0 +1,425 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= SMART ATTENDANCE SYSTEM DESIGN SYSTEM ================= */
+/* Dark Purple Enterprise Theme */
+
+@layer base {
+  :root {
+    /* Base colors - Dark purple theme */
+    --background: 240 33% 5%;
+    --foreground: 0 0% 95%;
+    
+    /* Card and surfaces */
+    --card: 240 25% 8%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 240 25% 10%;
+    --popover-foreground: 0 0% 95%;
+    
+    /* Primary - Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 70%;
+    
+    /* Secondary - Purple */
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent colors */
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Success, Warning, Destructive */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Muted */
+    --muted: 240 20% 15%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Borders and inputs */
+    --border: 240 20% 18%;
+    --input: 240 20% 15%;
+    --ring: 217 91% 60%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(262 83% 58%));
+    --gradient-success: linear-gradient(135deg, hsl(160 84% 39%), hsl(160 84% 30%));
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 50%), hsl(28 92% 50%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 50%));
+    --gradient-background: linear-gradient(-45deg, hsl(240 50% 8%), hsl(240 40% 15%), hsl(262 40% 20%), hsl(262 60% 30%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.3);
+    --shadow-card: 0 20px 50px hsl(0 0% 0% / 0.3);
+    --shadow-button: 0 14px 36px hsl(217 91% 60% / 0.5);
+    
+    /* Sidebar */
+    --sidebar-background: 240 25% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 20% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 20% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: linear-gradient(-45deg, 
+    hsl(240 50% 8%), 
+    hsl(240 40% 15%), 
+    hsl(262 40% 20%), 
+    hsl(262 60% 30%)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= FLOATING SHAPES ================= */
+.floating-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 25s linear infinite;
+  filter: blur(1.5px);
+}
+
+.shape-1 { width: 90px; height: 90px; background: linear-gradient(45deg, hsl(217 91% 60%), hsl(217 91% 45%)); left: 10%; animation-delay: 0s; }
+.shape-2 { width: 70px; height: 70px; background: linear-gradient(45deg, hsl(160 84% 39%), hsl(160 84% 30%)); left: 30%; animation-delay: -8s; }
+.shape-3 { width: 110px; height: 110px; background: linear-gradient(45deg, hsl(38 92% 50%), hsl(38 92% 40%)); left: 70%; animation-delay: -15s; }
+.shape-4 { width: 80px; height: 80px; background: linear-gradient(45deg, hsl(262 83% 58%), hsl(262 83% 48%)); left: 85%; animation-delay: -5s; }
+.shape-5 { width: 100px; height: 100px; background: linear-gradient(45deg, hsl(0 84% 60%), hsl(0 84% 50%)); left: 60%; animation-delay: -12s; }
+.shape-6 { width: 85px; height: 85px; background: linear-gradient(45deg, hsl(180 84% 50%), hsl(180 84% 40%)); left: 20%; animation-delay: -20s; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-180px) rotate(360deg); opacity: 0; }
+}
+
+/* ================= GRADIENT ORBS ================= */
+.gradient-orbs {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.3;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(45deg, hsl(217 91% 60%), hsl(217 91% 45%));
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(45deg, hsl(160 84% 39%), hsl(160 84% 30%));
+  top: 60%;
+  right: 10%;
+  animation-delay: -10s;
+}
+
+.orb-3 {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(45deg, hsl(262 83% 58%), hsl(262 83% 48%));
+  bottom: 20%;
+  left: 40%;
+  animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -30px) scale(1.05); }
+  50% { transform: translate(-30px, 25px) scale(0.95); }
+  75% { transform: translate(25px, -40px) scale(1.02); }
+}
+
+/* ================= PARTICLES ================= */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: hsl(217 91% 60% / 0.6);
+  border-radius: 50%;
+  animation: particleMove 12s linear infinite;
+}
+
+.particle-1 { left: 20%; animation-delay: 0s; }
+.particle-2 { left: 40%; animation-delay: -4s; }
+.particle-3 { left: 60%; animation-delay: -8s; }
+.particle-4 { left: 80%; animation-delay: -12s; }
+
+@keyframes particleMove {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120px) scale(1.1); opacity: 0; }
+}
+
+/* ================= PULSE ANIMATIONS ================= */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: hsl(160 84% 50%);
+  border-radius: 50%;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* ================= SCAN LINE ANIMATION ================= */
+@keyframes scanLine {
+  0% { top: 0; opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { top: 100%; opacity: 1; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(160 84% 50%), transparent);
+  animation: scanLine 2s ease-in-out infinite;
+  border-radius: 1px;
+}
+
+/* ================= CARD FLOAT ANIMATIONS ================= */
+@keyframes cardFloat1 {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  25% { transform: translate(-15px, -10px) rotate(-5deg); }
+  50% { transform: translate(10px, -15px) rotate(-1deg); }
+  75% { transform: translate(-10px, 8px) rotate(-4deg); }
+}
+
+@keyframes cardFloat2 {
+  0%, 100% { transform: translate(25px, 12px) rotate(2deg); }
+  25% { transform: translate(40px, -8px) rotate(4deg); }
+  50% { transform: translate(15px, -12px) rotate(0deg); }
+  75% { transform: translate(28px, 15px) rotate(3deg); }
+}
+
+@keyframes cardFloat3 {
+  0%, 100% { transform: translate(-15px, 25px) rotate(-1deg); }
+  25% { transform: translate(-30px, 12px) rotate(-3deg); }
+  50% { transform: translate(-8px, 4px) rotate(1deg); }
+  75% { transform: translate(-22px, 28px) rotate(-2deg); }
+}
+
+/* ================= LOGO FLOAT ================= */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ================= SLIDE ANIMATIONS ================= */
+@keyframes slideInLeft {
+  0% { transform: translateX(-80px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  0% { transform: translateX(80px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ================= FACE RECOGNITION STYLES ================= */
+.face-box {
+  position: absolute;
+  border: 2px solid hsl(160 84% 50%);
+  border-radius: 8px;
+  animation: faceBoxPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes faceBoxPulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(160 84% 50% / 0.5); }
+  50% { box-shadow: 0 0 20px 5px hsl(160 84% 50% / 0.3); }
+}
+
+.landmark-point {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: hsl(217 91% 60%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ================= NEON BUTTON EFFECTS ================= */
+.neon-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.neon-btn:hover::before {
+  left: 100%;
+}
+
+.neon-btn:hover {
+  box-shadow: 0 0 30px hsl(217 91% 60% / 0.5);
+  transform: translateY(-2px);
+}
+
+/* ================= GLASS MORPHISM ================= */
+.glass {
+  background: hsl(240 25% 8% / 0.85);
+  backdrop-filter: blur(25px);
+  border: 1px solid hsl(0 0% 100% / 0.1);
+}
+
+.glass-light {
+  background: hsl(0 0% 100% / 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid hsl(0 0% 100% / 0.08);
+}
+
+/* ================= LOADING SPINNER ================= */
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid hsl(0 0% 100% / 0.3);
+  border-top-color: hsl(0 0% 100%);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================= QR CODE STYLES ================= */
+.qr-container {
+  background: hsl(0 0% 100%);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 50px hsl(0 0% 0% / 0.3);
+}
+
+/* ================= FACE OUTLINE ANIMATION ================= */
+@keyframes faceOutline {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ================= SCROLLBAR STYLES ================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(240 20% 10%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(240 20% 25%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(240 20% 35%);
+}
+
+/* ================= RESPONSIVE UTILITIES ================= */
+@media (max-width: 768px) {
+  .shape {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .orb {
+    filter: blur(50px);
+    width: 200px !important;
+    height: 200px !important;
+  }
+}

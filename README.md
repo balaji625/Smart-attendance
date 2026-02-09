@@ -102,6 +102,7 @@ npm start
 ## 👨‍💻 Developer
 
 **Bathala Balaji**
+** &**
 **Kondreddy Vijaya**
 🎓 Student | Full Stack Developer
 💡 Passionate about building smart & scalable systems
